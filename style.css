@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- REUSABLE UTILITIES ---------- */
+
+.container {
+  @apply max-w-7xl mx-auto px-4 md:px-10;
+}
+
+.section {
+  @apply py-16 md:py-24;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn-primary {
+  @apply flex items-center justify-center gap-2
+         bg-primary text-white font-bold
+         rounded-lg px-6 py-3
+         hover:bg-red-700 transition-colors;
+}
+
+.btn-outline {
+  @apply w-full py-2.5 rounded-lg
+         border border-stone-200 dark:border-stone-700
+         text-stone-700 dark:text-stone-200
+         hover:bg-primary hover:text-white hover:border-primary
+         transition-all text-sm font-medium;
+}
+
+/* ---------- CARDS ---------- */
+
+.card {
+  @apply bg-white dark:bg-stone-900
+         border border-stone-200 dark:border-stone-800
+         rounded-xl p-6
+         hover:shadow-lg transition-shadow;
+}
+
+/* ---------- IMAGE EFFECT ---------- */
+
+.img-zoom {
+  @apply w-full h-full bg-cover bg-center
+         transition-transform duration-500
+         group-hover:scale-105;
+}
+
+
+
+
+
+/*------MY MAIN CSS----*/
+
+html{
+  scroll-behavior: smooth;
+}
+
+.btn-grad {background-image: linear-gradient(to right, #e52d27 0%, #b31217  51%, #e52d27  100%)}
+.btn-grad {
+   margin: 10px;
+   padding: 15px 45px;
+   text-align: center;
+   transition: 0.5s;
+   background-size: 200% auto;
+   color: white;            
+   box-shadow: 0 0 20px #eee;
+   border-radius: 10px;
+   display: block;
+ }
+
+ .btn-grad:hover {
+    background-position: right center; /* change the direction of the change here */
+    color: #fff;
+    text-decoration: none;
+    transition-duration: 1s;
+    
+  }
+ 
