@@ -61,7 +61,7 @@
 <body class="bg-background-light dark:bg-background-dark text-[#0e1b19] dark:text-gray-100 font-display transition-colors duration-300">
 <!-- Navigation -->
 <header class="sticky top-0 z-50 flex items-center justify-between border-b border-solid border-[#e7f3f1] dark:border-gray-800 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-10 py-3">
-<div class="flex items-center gap-4 text-[#0e1b19] dark:text-white">
+<a href="index.html" class="flex items-center gap-4 text-[#0e1b19] dark:text-white">
   <div class="size-8 text-primary">
     <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
@@ -69,39 +69,65 @@
     </svg>
     </div>
     <h2 class="text-xl font-bold tracking-tight">LuxeHaven</h2>
+  </a>
+
+
+  <div class="hidden lg:flex flex-1 justify-end items-center gap-8">
+    <nav class="flex items-center gap-8">
+    <a class="text-stone-700 dark:text-stone-300 text-sm font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+    <a class="text-stone-700 dark:text-stone-300 text-sm font-medium hover:text-primary transition-colors" href="index.html#rooms">Rooms</a>
+        <div class="relative">
+            <button id="amenitiesBtn" class="flex items-center gap-1 font-medium hover:text-primary">
+                Amenities
+                   <span class="material-symbols-outlined text-sm">expand_more</span>
+               </button>
+     
+       <ul id="amenitiesMenu" class="absolute left-0 top-full mt-3 w-40 rounded-lg bg-white dark:bg-stone-900 shadow-lg border border-stone-200 dark:border-stone-800 hidden">
+         <li><a href="dinning.html" class="block px-4 py-2 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-primary">Dinning</a></li>
+         <li><a href="spa.html" class="block px-4 py-2 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-primary">Spa</a></li>
+         <li><a href="#" class="block px-4 py-2 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-primary">Bar</a></li>
+       </ul>
+        </div>
+      
+    <a class="text-stone-700 dark:text-stone-300 text-sm font-medium hover:text-primary transition-colors" href="#contact-us">Contact</a>
+    </nav>
+    <button class="btn-grad">Book Now</button>
     </div>
-<div class="flex flex-1 justify-end gap-8">
-<nav class="hidden md:flex items-center gap-9">
-<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
-<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html#rooms">Rooms</a>
-<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="dinning.html">Dinning</a>
-<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal text-primary" href="#">Spa</a>
-<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#contact-us">Contact</a>
-<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-6 bg-primary text-[#0e1b19] text-sm font-bold leading-normal tracking-[0.015em] hover:brightness-105 transition-all">
-  <span class="truncate">Book Now</span>
-  </button>
-</nav>
-
-<!-- Mobile Menu Button -->
-
-<button id="menu-btn" class="lg:hidden text-stone-900 dark:text-white">
-  <span class="material-symbols-outlined text-3xl">menu</span>
-</button>
-</div>
-</header>
-
-<!--Mobile navigation-->
-<nav id="mobile-menu" class="fixed z-50 lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
-  <ul class="flex flex-col gap-4 px-6 py-6">
-    <li><a href="index.html" class="block font-medium hover:text-primary">Home</a></li>
-    <li><a href="index.html#rooms" class="block font-medium hover:text-primary">Rooms</a></li>
-    <li><a href="dinning.html" class="block font-medium hover:text-primary">Dinning</a></li>
-    <li><a href="#contact-us" class="block font-medium hover:text-primary">Contact</a></li>
-    <li>
-      <button class="btn-grad w-full mt-2 cursor-pointer bg-primary">Book Now</button>
-    </li>
-  </ul>
-</nav>
+    <!-- Mobile Menu Button -->
+    
+    <button id="menu-btn" class="lg:hidden text-stone-900 dark:text-white">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+    </button>
+      
+    </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <nav
+      id="mobile-menu"
+      class="fixed z-50 lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+      <ul class="flex flex-col gap-4 px-6 py-6">
+        <li><a href="index.html" class="block font-medium hover:text-primary">Home</a></li>
+        <li><a href="index.html#rooms" class="block font-medium hover:text-primary">Rooms</a></li>
+        <li>
+            <button id="amenities-btn" class="w-full flex items-center justify-between font-medium hover:text-primary">
+                Amenities <span id="amenities-icon" class="material-symbols-outlined transition-transform">expand_more</span>
+            </button>
+          
+            <!-- Dropdown -->
+            <ul id="amenities-menu" class="mt-3 ml-4 flex flex-col gap-3 hidden">
+              <li><a href="dinning.html" class="block hover:text-primary">Dinning</a></li>
+              <li><a href="spa.html" class="block hover:text-primary">Spa</a></li>
+              <li><a href="#" class="block hover:text-primary">Bar</a></li>
+            </ul>
+          </li>
+          
+        <li><a href="#contact-us" class="block font-medium hover:text-primary">Contact</a></li>
+        <li>
+          <button class="btn-grad w-full mt-2">Book Now</button>
+        </li>
+      </ul>
+    </nav>
 
 </div>
 </header>
@@ -346,7 +372,7 @@
 <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
 <!-- Brand -->
 <div class="col-span-1 md:col-span-1">
-<div class="flex items-center gap-2 text-[#0e1b19] dark:text-white mb-6">
+<a href="index.html" class="flex items-center gap-2 text-[#0e1b19] dark:text-white mb-6">
   <div class="size-6 text-primary">
     <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
@@ -354,7 +380,7 @@
     </svg>
     </div>
     <h2 class="text-xl font-bold tracking-tight">LuxeHaven</h2>
-    </div>
+  </a>
 <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
                 A destination for those seeking the exceptional. Experience comfort, cuisine, and calm in one place.
             </p>
