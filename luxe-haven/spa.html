@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luxury Spa Experience</title>
+<script src="luxehaven.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#d42511",
+            "background-light": "#f6f8f8",
+            "background-dark": "#11211e",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Custom utility for subtle text shadow on hero */
+    .text-shadow-sm {
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .btn-grad {background-image: linear-gradient(to right, #e52d27 0%, #b31217  51%, #e52d27  100%)}
+.btn-grad { 
+   margin: 10px;
+   padding: 15px 45px;
+   text-align: center;
+   transition: 0.5s;
+   background-size: 200% auto;
+   color: white;            
+   box-shadow: 0 0 20px #eee;
+   border-radius: 10px;
+   display: block;
+ }
+
+ .btn-grad:hover {
+    background-position: right center; /* change the direction of the change here */
+    color: #fff;
+    text-decoration: none;
+    transition-duration: 1s;
+    
+  }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0e1b19] dark:text-gray-100 font-display transition-colors duration-300">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-solid border-[#e7f3f1] dark:border-gray-800 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-10 py-3">
+<div class="flex items-center gap-4 text-[#0e1b19] dark:text-white">
+  <div class="size-8 text-primary">
+    <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+    <path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+    </svg>
+    </div>
+    <h2 class="text-xl font-bold tracking-tight">LuxeHaven</h2>
+    </div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html#rooms">Rooms</a>
+<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="dinning.html">Dinning</a>
+<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal text-primary" href="#">Spa</a>
+<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#contact-us">Contact</a>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-6 bg-primary text-[#0e1b19] text-sm font-bold leading-normal tracking-[0.015em] hover:brightness-105 transition-all">
+  <span class="truncate">Book Now</span>
+  </button>
+</nav>
+
+<!-- Mobile Menu Button -->
+
+<button id="menu-btn" class="lg:hidden text-stone-900 dark:text-white">
+  <span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</header>
+
+<!--Mobile navigation-->
+<nav id="mobile-menu" class="fixed z-50 lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+  <ul class="flex flex-col gap-4 px-6 py-6">
+    <li><a href="index.html" class="block font-medium hover:text-primary">Home</a></li>
+    <li><a href="index.html#rooms" class="block font-medium hover:text-primary">Rooms</a></li>
+    <li><a href="dinning.html" class="block font-medium hover:text-primary">Dinning</a></li>
+    <li><a href="#contact-us" class="block font-medium hover:text-primary">Contact</a></li>
+    <li>
+      <button class="btn-grad w-full mt-2 cursor-pointer bg-primary">Book Now</button>
+    </li>
+  </ul>
+</nav>
+
+</div>
+</header>
+<!-- Hero Section -->
+<div class="relative w-full h-[600px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Serene spa interior with soft lighting and plants" style="background-image: url('images/spa-ban.png');"></div>
+<div class="absolute inset-0 bg-black/30 dark:bg-black/50"></div>
+</div>
+<div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center gap-6">
+<h1 class="text-white text-5xl md:text-6xl font-light leading-tight tracking-tight text-shadow-sm">
+        Sanctuary for the Senses
+      </h1>
+<p class="text-white/90 text-lg md:text-xl font-light leading-relaxed max-w-2xl text-shadow-sm">
+        Escape the ordinary and immerse yourself in a world of tranquility. Experience holistic wellness designed to restore balance to your mind, body, and spirit.
+      </p>
+<div class="mt-4">
+<button class="flex items-center gap-2 h-12 px-8 bg-white dark:bg-gray-800 text-[#0e1b19] dark:text-white text-base font-semibold rounded-xl hover:bg-primary hover:text-[#0e1b19] transition-all duration-300 shadow-lg">
+<span>Explore Treatments</span>
+<span class="material-symbols-outlined text-sm">arrow_downward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Philosophy Section -->
+<section class="py-20 px-6 md:px-20 bg-background-light dark:bg-background-dark">
+<div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+<span class="text-primary text-sm font-bold uppercase tracking-widest mb-3">Our Philosophy</span>
+<h2 class="text-[#0e1b19] dark:text-white text-3xl md:text-4xl font-light mb-6">Harmonizing Nature &amp; Science</h2>
+<p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed font-light">
+        We believe in holistic wellness, utilizing organic products and ancient techniques to restore balance. Every treatment is a journey, meticulously crafted to dissolve stress and invite tranquility. From the moment you step inside, the outside world fades away.
+      </p>
+<div class="w-24 h-1 bg-primary/30 mt-10 rounded-full"></div>
+</div>
+</section>
+<!-- Featured Treatments Grid -->
+<section class="py-16 px-6 md:px-20 bg-white dark:bg-[#162a26]">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-[#0e1b19] dark:text-white text-3xl font-bold tracking-tight">Signature Treatments</h2>
+<p class="text-gray-500 dark:text-gray-400 mt-2">Curated experiences for deep relaxation.</p>
+</div>
+<a class="hidden md:flex items-center gap-1 text-primary font-medium hover:underline" href="#">
+          View Full Menu <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="group rounded-2xl overflow-hidden bg-background-light dark:bg-background-dark shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/20">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Relaxing massage therapy session with oils" style="background-image: url('images/spa-aroma.png');"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-[#0e1b19] dark:text-white">Aromatherapy Massage</h3>
+<span class="bg-primary/10 text-[#0e1b19] dark:text-white text-xs font-bold px-2 py-1 rounded">60m / ₦120,000</span>
+</div>
+<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+              A gentle massage using essential oils to promote relaxation and improve circulation. Perfect for stress relief.
+            </p>
+<button class="text-primary font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Book Treatment <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group rounded-2xl overflow-hidden bg-background-light dark:bg-background-dark shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/20">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Woman receiving a facial treatment with mask" style="background-image: url('images/spa-facial.png');"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-[#0e1b19] dark:text-white">Radiance Facial</h3>
+<span class="bg-primary/10 text-[#0e1b19] dark:text-white text-xs font-bold px-2 py-1 rounded">50m / ₦145,000</span>
+</div>
+<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+              Restore your glow with our signature facial, incorporating deep cleansing, hydration, and organic botanicals.
+            </p>
+<button class="text-primary font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Book Treatment <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group rounded-2xl overflow-hidden bg-background-light dark:bg-background-dark shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/20">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Hot stones placed on back for therapy" style="background-image: url('images/spa-hotstone.png');"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-[#0e1b19] dark:text-white">Hot Stone Therapy</h3>
+<span class="bg-primary/10 text-[#0e1b19] dark:text-white text-xs font-bold px-2 py-1 rounded">90m / ₦180,000</span>
+</div>
+<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+              Smooth, heated stones are placed on key points on the body to melt away tension and muscle stiffness.
+            </p>
+<button class="text-primary font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Book Treatment <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="md:hidden mt-8 text-center">
+<a class="inline-flex items-center gap-1 text-primary font-medium hover:underline" href="#">
+          View Full Menu <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Facilities / Gallery Section -->
+<section class="py-20 bg-background-light dark:bg-background-dark overflow-hidden">
+<div class="container mx-auto px-6 md:px-20">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="order-2 lg:order-1">
+<h2 class="text-3xl md:text-4xl font-bold text-[#0e1b19] dark:text-white mb-6">World-Class Facilities</h2>
+<p class="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+            Before or after your treatment, enjoy complimentary access to our extensive hydrotherapy facilities. Immerse yourself in the healing power of water.
+          </p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-gray-700 dark:text-gray-200">
+<span class="bg-primary/20 text-primary-dark p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-[#0e1b19]">pool</span>
+</span>
+<span>Heated Indoor Infinity Pool</span>
+</li>
+<li class="flex items-center gap-3 text-gray-700 dark:text-gray-200">
+<span class="bg-primary/20 text-primary-dark p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-[#0e1b19]">hot_tub</span>
+</span>
+<span>Cedar Wood Sauna &amp; Steam Room</span>
+</li>
+<li class="flex items-center gap-3 text-gray-700 dark:text-gray-200">
+<span class="bg-primary/20 text-primary-dark p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-[#0e1b19]">self_improvement</span>
+</span>
+<span>Quiet Meditation Lounge</span>
+</li>
+</ul>
+</div>
+<div class="order-1 lg:order-2 grid grid-cols-2 gap-4">
+<div class="space-y-4 mt-8">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Modern indoor pool with loungers" src="images/spa-water-indoor.png"/>
+</div>
+</div>
+<div class="space-y-4">
+<div class="aspect-square rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Luxury sauna interior wood" src="images/spa-wood-steamroom.png"/>
+</div>
+<div class="aspect-[3/4] rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Peaceful relaxation lounge area" src="images/spa-meditation-room.png"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing List (Simple) -->
+<section class="py-16 bg-white dark:bg-[#162a26]">
+<div class="max-w-3xl mx-auto px-6">
+<h2 class="text-2xl font-bold text-center text-[#0e1b19] dark:text-white mb-10">Popular Enhancements</h2>
+<div class="divide-y divide-gray-100 dark:divide-gray-800">
+<!-- Item -->
+<div class="flex items-center justify-between py-4 group hover:bg-background-light dark:hover:bg-background-dark/50 px-4 rounded-lg transition-colors cursor-default">
+<div>
+<h4 class="font-medium text-[#0e1b19] dark:text-white text-lg">Scalp Massage</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400">Add-on to any massage</p>
+</div>
+<div class="text-right">
+<span class="block font-bold text-[#0e1b19] dark:text-white">₦45,000</span>
+<span class="text-xs text-gray-400">15 mins</span>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center justify-between py-4 group hover:bg-background-light dark:hover:bg-background-dark/50 px-4 rounded-lg transition-colors cursor-default">
+<div>
+<h4 class="font-medium text-[#0e1b19] dark:text-white text-lg">Collagen Eye Mask</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400">Hydrating treatment for tired eyes</p>
+</div>
+<div class="text-right">
+<span class="block font-bold text-[#0e1b19] dark:text-white">₦30,000</span>
+<span class="text-xs text-gray-400">Treatment</span>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center justify-between py-4 group hover:bg-background-light dark:hover:bg-background-dark/50 px-4 rounded-lg transition-colors cursor-default">
+<div>
+<h4 class="font-medium text-[#0e1b19] dark:text-white text-lg">Foot Scrub</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400">Exfoliating sugar scrub</p>
+</div>
+<div class="text-right">
+<span class="block font-bold text-[#0e1b19] dark:text-white">₦40,000</span>
+<span class="text-xs text-gray-400">15 mins</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-20 bg-background-light dark:bg-background-dark">
+<div class="max-w-5xl mx-auto px-6 text-center">
+<span class="material-symbols-outlined text-4xl text-primary/50 mb-6">format_quote</span>
+<h3 class="text-2xl md:text-3xl font-light italic text-[#0e1b19] dark:text-white leading-normal mb-8">
+            "The most serene experience I've had in years. The staff were incredibly attentive, and the facilities are simply breathtaking. A true sanctuary."
+          </h3>
+<div class="flex items-center justify-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-gray-200">
+<img class="w-full h-full object-cover" data-alt="Portrait of a smiling woman" src="images/spa-guest.png"/>
+</div>
+<div class="text-left">
+<div class="text-sm font-bold text-[#0e1b19] dark:text-white">Christabel Mbakwe</div>
+<div class="text-xs text-gray-500 uppercase tracking-wider">Hotel Guest</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="relative py-24 px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Abstract relaxing water ripples texture" style="background-image: url('images/spa-water-ban.png');"></div>
+<div class="absolute inset-0 bg-[#0e1b19]/80"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto text-center">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready to unwind?</h2>
+<p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
+              Book your appointment today and take the first step towards total relaxation. Our therapists are waiting to welcome you.
+          </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="h-14 px-8 bg-primary text-[#0e1b19] text-lg font-bold rounded-xl hover:bg-[#e6736f] transition-colors duration-[0.5s]">
+                Book an Appointment
+             </button>
+<button class="h-14 px-8 bg-transparent border border-white text-white text-lg font-bold rounded-xl hover:bg-[#e6736f] hover:text-[#0e1b19] transition-colors duration-[0.5s]">
+                Contact Concierge
+             </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-background-light dark:bg-[#0b1614] border-t border-[#e7f3f1] dark:border-gray-800 pt-16 pb-8 px-10">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
+<!-- Brand -->
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 text-[#0e1b19] dark:text-white mb-6">
+  <div class="size-6 text-primary">
+    <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+    <path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+    </svg>
+    </div>
+    <h2 class="text-xl font-bold tracking-tight">LuxeHaven</h2>
+    </div>
+<p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                A destination for those seeking the exceptional. Experience comfort, cuisine, and calm in one place.
+            </p>
+<div class="flex gap-4">
+<a class="text-gray-400 hover:text-primary" href="index.html"><span class="material-symbols-outlined">public</span></a>
+<a class="text-gray-400 hover:text-primary" href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=w8wshp9" target="_blank"><span class="material-symbols-outlined">photo_camera</span></a>
+<a class="text-gray-400 hover:text-primary" href="mailto:imamudinn01@gmail.com" title="Send Email" target="_blank"><span class="material-symbols-outlined">email</span></a>
+</div>
+</div>
+<!-- Links -->
+<div>
+<h3 class="text-[#0e1b19] dark:text-white font-bold mb-4">Quick Links</h3>
+<ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="index.html#rooms">Our Rooms</a></li>
+<li><a class="hover:text-primary" href="dinning.html">Fine Dining</a></li>
+<li><a class="hover:text-primary" href="spa.html">Spa &amp; Wellness</a></li>
+<li><a class="hover:text-primary" href="#">Special Offers</a></li>
+<li><a class="hover:text-primary" href="#">Gift Cards</a></li>
+</ul>
+</div>
+<!-- Contact -->
+<div id="contact-us">
+<h3 class="text-[#0e1b19] dark:text-white font-bold mb-4">Contact Us</h3>
+<ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-lg mt-0.5 text-primary">location_on</span>
+<span>No.979 MAIKALWA ASIBITI Zaria road,<br/>Naibawa, Kano State.</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-lg text-primary">call</span>
+<span>+234 706-370-0808</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-lg text-primary">mail</span>
+<span>spa@luxehaven.com</span>
+</li>
+</ul>
+</div>
+<!-- Newsletter -->
+<div>
+<h3 class="text-[#0e1b19] dark:text-white font-bold mb-4">Newsletter</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Subscribe to receive the latest updates and exclusive spa offers.</p>
+<form class="flex flex-col gap-3">
+<input class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary text-[#0e1b19] dark:text-white" placeholder="Your email address" type="email"/>
+<button class="bg-[#0e1b19] dark:bg-primary dark:text-[#0e1b19] text-white font-bold rounded-lg px-4 py-3 text-sm hover:opacity-90 transition-opacity" type="submit">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-gray-400 text-center md:text-left">© 2026 LuxeHave Luxury Stay spa. All rights reserved.</p>
+<div class="flex gap-6 text-xs text-gray-400">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
