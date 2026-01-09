@@ -14,7 +14,7 @@
       theme: {
         extend: {
           colors: {
-            "primary": "#30e8c9",
+            "primary": "#d42511",
             "background-light": "#f6f8f8",
             "background-dark": "#11211e",
           },
@@ -36,8 +36,8 @@
       text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    .btn-grad {background-image: linear-gradient(to right, #2debcb 0%, #096959  51%, #63e2cd  100%)}
-.btn-grad {
+    .btn-grad {background-image: linear-gradient(to right, #e52d27 0%, #b31217  51%, #e52d27  100%)}
+.btn-grad { 
    margin: 10px;
    padding: 15px 45px;
    text-align: center;
@@ -62,14 +62,17 @@
 <!-- Navigation -->
 <header class="sticky top-0 z-50 flex items-center justify-between border-b border-solid border-[#e7f3f1] dark:border-gray-800 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-10 py-3">
 <div class="flex items-center gap-4 text-[#0e1b19] dark:text-white">
-<div class="size-8 text-primary">
-<span class="material-symbols-outlined text-3xl">spa</span>
-</div>
-<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Luxury Stay</h2>
-</div>
+  <div class="size-8 text-primary">
+    <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+    <path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+    </svg>
+    </div>
+    <h2 class="text-xl font-bold tracking-tight">LuxeHaven</h2>
+    </div>
 <div class="flex flex-1 justify-end gap-8">
 <nav class="hidden md:flex items-center gap-9">
-<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="spa.html">Home</a>
+<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
 <a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html#rooms">Rooms</a>
 <a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="dinning.html">Dinning</a>
 <a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal text-primary" href="#">Spa</a>
@@ -90,7 +93,7 @@
 <!--Mobile navigation-->
 <nav id="mobile-menu" class="fixed z-50 lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
   <ul class="flex flex-col gap-4 px-6 py-6">
-    <li><a href="spa.html" class="block font-medium hover:text-primary">Home</a></li>
+    <li><a href="index.html" class="block font-medium hover:text-primary">Home</a></li>
     <li><a href="index.html#rooms" class="block font-medium hover:text-primary">Rooms</a></li>
     <li><a href="dinning.html" class="block font-medium hover:text-primary">Dinning</a></li>
     <li><a href="#contact-us" class="block font-medium hover:text-primary">Contact</a></li>
@@ -328,10 +331,10 @@
               Book your appointment today and take the first step towards total relaxation. Our therapists are waiting to welcome you.
           </p>
 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-<button class="h-14 px-8 bg-primary text-[#0e1b19] text-lg font-bold rounded-xl hover:bg-white transition-colors duration-300">
+<button class="h-14 px-8 bg-primary text-[#0e1b19] text-lg font-bold rounded-xl hover:bg-[#e6736f] transition-colors duration-[0.5s]">
                 Book an Appointment
              </button>
-<button class="h-14 px-8 bg-transparent border border-white text-white text-lg font-bold rounded-xl hover:bg-white hover:text-[#0e1b19] transition-colors duration-300">
+<button class="h-14 px-8 bg-transparent border border-white text-white text-lg font-bold rounded-xl hover:bg-[#e6736f] hover:text-[#0e1b19] transition-colors duration-[0.5s]">
                 Contact Concierge
              </button>
 </div>
@@ -344,18 +347,21 @@
 <!-- Brand -->
 <div class="col-span-1 md:col-span-1">
 <div class="flex items-center gap-2 text-[#0e1b19] dark:text-white mb-6">
-<div class="size-6 text-primary">
-<span class="material-symbols-outlined text-2xl">spa</span>
-</div>
-<h2 class="text-lg font-bold">Luxury Stay</h2>
-</div>
+  <div class="size-6 text-primary">
+    <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+    <path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+    </svg>
+    </div>
+    <h2 class="text-xl font-bold tracking-tight">LuxeHaven</h2>
+    </div>
 <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
                 A destination for those seeking the exceptional. Experience comfort, cuisine, and calm in one place.
             </p>
 <div class="flex gap-4">
-<a class="text-gray-400 hover:text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
-<a class="text-gray-400 hover:text-primary" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
-<a class="text-gray-400 hover:text-primary" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-gray-400 hover:text-primary" href="index.html"><span class="material-symbols-outlined">public</span></a>
+<a class="text-gray-400 hover:text-primary" href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=w8wshp9" target="_blank"><span class="material-symbols-outlined">photo_camera</span></a>
+<a class="text-gray-400 hover:text-primary" href="mailto:imamudinn01@gmail.com" title="Send Email" target="_blank"><span class="material-symbols-outlined">email</span></a>
 </div>
 </div>
 <!-- Links -->
@@ -383,7 +389,7 @@
 </li>
 <li class="flex items-center gap-3">
 <span class="material-symbols-outlined text-lg text-primary">mail</span>
-<span>spa@luxurystay.com</span>
+<span>spa@luxehaven.com</span>
 </li>
 </ul>
 </div>
