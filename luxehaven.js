@@ -64,12 +64,24 @@ window.addEventListener('DOMContentLoaded', () => {
   if (menuBtn && mobileMenu) {
     menuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
+      if (!mobileMenu.classList.contains('hidden')) {
+        
+        document.body.classList.remove('overflow-hidden');
+      } 
 
       const icon = menuBtn.querySelector('span');
       icon.textContent = mobileMenu.classList.contains('hidden')
         ? 'menu'
         : 'close';
     });
+
+    document.addEventListener('click', (e) => {
+    if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+      mobileMenu.classList.add('hidden');
+      menuBtn.querySelector('span').textContent = 'menu';
+    }
+  });
+    
 
     document.querySelectorAll('#mobile-menu a').forEach(link => {
       link.addEventListener('click', () => {

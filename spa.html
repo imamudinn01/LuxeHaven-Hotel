@@ -35,6 +35,27 @@
     .text-shadow-sm {
       text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
+
+    .btn-grad {background-image: linear-gradient(to right, #2debcb 0%, #096959  51%, #63e2cd  100%)}
+.btn-grad {
+   margin: 10px;
+   padding: 15px 45px;
+   text-align: center;
+   transition: 0.5s;
+   background-size: 200% auto;
+   color: white;            
+   box-shadow: 0 0 20px #eee;
+   border-radius: 10px;
+   display: block;
+ }
+
+ .btn-grad:hover {
+    background-position: right center; /* change the direction of the change here */
+    color: #fff;
+    text-decoration: none;
+    transition-duration: 1s;
+    
+  }
   </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-[#0e1b19] dark:text-gray-100 font-display transition-colors duration-300">
@@ -48,7 +69,7 @@
 </div>
 <div class="flex flex-1 justify-end gap-8">
 <nav class="hidden md:flex items-center gap-9">
-<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="spa.html">Home</a>
 <a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html#rooms">Rooms</a>
 <a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="dinning.html">Dinning</a>
 <a class="text-[#0e1b19] dark:text-gray-200 text-sm font-medium leading-normal text-primary" href="#">Spa</a>
@@ -67,14 +88,14 @@
 </header>
 
 <!--Mobile navigation-->
-<nav id="mobile-menu" class="lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+<nav id="mobile-menu" class="fixed z-50 lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
   <ul class="flex flex-col gap-4 px-6 py-6">
-    <li><a href="#" class="block font-medium hover:text-primary">Home</a></li>
+    <li><a href="spa.html" class="block font-medium hover:text-primary">Home</a></li>
     <li><a href="index.html#rooms" class="block font-medium hover:text-primary">Rooms</a></li>
     <li><a href="dinning.html" class="block font-medium hover:text-primary">Dinning</a></li>
     <li><a href="#contact-us" class="block font-medium hover:text-primary">Contact</a></li>
     <li>
-      <button class="btn-grad w-full mt-2 cursor-pointer bg-primary rounded-xl">Book Now</button>
+      <button class="btn-grad w-full mt-2 cursor-pointer bg-primary">Book Now</button>
     </li>
   </ul>
 </nav>

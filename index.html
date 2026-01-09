@@ -60,7 +60,7 @@
 <body class="bg-background-light dark:bg-background-dark text-stone-900 dark:text-stone-50 overflow-x-hidden font-display">
 <div class="relative flex flex-col min-h-screen w-full">
 <!-- Navigation -->
-<header class="sticky top-0 z-50 w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800">
+<header class="sticky top-0 z-[100] w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800">
 <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-7xl mx-auto">
 <div class="flex items-center gap-3 text-stone-900 dark:text-white">
 <div class="size-8 text-primary">
@@ -88,7 +88,7 @@
    </ul>
     </div>
   
-<a class="text-stone-700 dark:text-stone-300 text-sm font-medium hover:text-primary transition-colors" href="#contact us">Contact</a>
+<a class="text-stone-700 dark:text-stone-300 text-sm font-medium hover:text-primary transition-colors" href="#contact-us">Contact</a>
 </nav>
 <button class="btn-grad">Book Now</button>
 </div>
@@ -104,7 +104,7 @@
 <!-- Mobile Navigation -->
 <nav
   id="mobile-menu"
-  class="lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+  class="fixed z-50 lg:hidden hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 mt-16">
   <ul class="flex flex-col gap-4 px-6 py-6">
     <li><a href="index.html" class="block font-medium hover:text-primary">Home</a></li>
     <li><a href="#rooms" class="block font-medium hover:text-primary">Rooms</a></li>
@@ -121,7 +121,7 @@
         </ul>
       </li>
       
-    <li><a href="#" class="block font-medium hover:text-primary">Contact</a></li>
+    <li><a href="#contact-us" class="block font-medium hover:text-primary">Contact</a></li>
     <li>
       <button class="btn-grad w-full mt-2">Book Now</button>
     </li>
@@ -814,7 +814,7 @@ style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.
 </nav>
 </div>
 <!-- Contact -->
-<div id="contact us" class="flex flex-col gap-4">
+<div id="contact-us" class="flex flex-col gap-4">
 <h4 class="text-stone-900 dark:text-white font-bold">Contact Us</h4>
 <div class="flex flex-col gap-3">
 <div class="flex items-start gap-3 text-stone-500 dark:text-stone-400 text-sm">
